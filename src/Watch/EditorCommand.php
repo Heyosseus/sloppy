@@ -107,7 +107,9 @@ final readonly class EditorCommand
         $arguments = [];
 
         foreach (self::DIALECTS[$this->dialect()] ?? [self::PATH] as $template) {
-            $arguments[] = str_replace([self::PATH, self::LINE], [$path, (string) $line], $template);
+            // strtr() fills both placeholders in one pass. str_replace() would
+            // run them in turn and rewrite a '%d' inside the path it just put in.
+            $arguments[] = strtr($template, [self::PATH => $path, self::LINE => (string) $line]);
         }
 
         return [...$this->words, ...$arguments];
