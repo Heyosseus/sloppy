@@ -4,6 +4,39 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.4] — 2026-12-12
+
+### Changed
+
+- **`SL301` and `SL303` group a project's layer stacks once per run**
+  ([#61](https://github.com/heyosseus/sloppy/pull/61)). Both rules grouped
+  every class in the project by the noun in its name again for each file
+  they analysed, so the work grew with the square of the project's size. The
+  grouping is now kept for as long as the project index it was built from,
+  per set of `layer_suffixes`, and `SL301` keeps its convention-filtered
+  stacks the same way. Findings are unchanged.
+- **`SL103` no longer maps onto Rector rules in `sloppy fix`.** The early
+  return and `CombineIf` rules it pointed at do not safely rewrite arbitrary
+  nesting, so `SL103` is now listed with the findings a person has to deal
+  with, with the reason given at the point they would ask.
+
+### Fixed
+
+- **`sloppy watch` opens the right file when its path contains `%d`**
+  ([#67](https://github.com/heyosseus/sloppy/pull/67)). The editor argument
+  templates were filled one placeholder after another, so a `%d` inside a
+  file or folder name (`100%done.php`) was replaced with the line number and
+  the editor opened a different or missing file. Both placeholders are now
+  filled in a single pass.
+
+### Internal
+
+- The development dependencies require PHPStan `^2.3.7` and Larastan
+  `^3.15.0` ([#62](https://github.com/heyosseus/sloppy/pull/62),
+  [#63](https://github.com/heyosseus/sloppy/pull/63),
+  [#64](https://github.com/heyosseus/sloppy/pull/64),
+  [#65](https://github.com/heyosseus/sloppy/pull/65)).
+
 ## [1.8.3] — 2026-11-12
 
 ### Fixed
@@ -1337,6 +1370,7 @@ Deliberately, so that nothing ships stubbed:
 - **No caching yet.** Every run re-parses. Fine for the applications measured
   so far; worth revisiting with numbers rather than guesses.
 
+[1.8.4]: https://github.com/heyosseus/sloppy/compare/v1.8.3...v1.8.4
 [1.8.3]: https://github.com/heyosseus/sloppy/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/heyosseus/sloppy/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/heyosseus/sloppy/compare/v1.8.0...v1.8.1
